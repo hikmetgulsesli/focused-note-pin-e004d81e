@@ -4,7 +4,31 @@ import {
   FOCUSED_NOTE_PIN_FIXTURE_VERSION,
   FOCUSED_NOTE_PIN_STORAGE_KEY,
 } from '../../__fixtures__/focused-note-pin.fixture';
-import type { AppError, NoteRecord } from './focused-note-pin.types';
+import type {
+  AppError,
+  NoteCategory,
+  NoteRecord,
+  NoteStatus,
+} from './focused-note-pin.types';
+
+/**
+ * Closed union values mirrored from `focused-note-pin.types`. Kept here
+ * rather than imported as the type so we can use them in runtime validation
+ * without `Record<...>` type juggling.
+ */
+const ALLOWED_NOTE_STATUSES: readonly NoteStatus[] = [
+  'active',
+  'draft',
+  'archived',
+];
+
+const ALLOWED_NOTE_CATEGORIES: readonly NoteCategory[] = [
+  'meeting',
+  'reference',
+  'task',
+  'idea',
+  'other',
+];
 
 /**
  * Status returned by `loadRecords`. `missing` means we never persisted
@@ -34,8 +58,13 @@ const isRecordArray = (value: unknown): value is readonly NoteRecord[] => {
       typeof candidate.title === 'string' &&
       typeof candidate.body === 'string' &&
       typeof candidate.status === 'string' &&
+      ALLOWED_NOTE_STATUSES.includes(candidate.status as NoteStatus) &&
       typeof candidate.category === 'string' &&
+      ALLOWED_NOTE_CATEGORIES.includes(
+        candidate.category as NoteCategory,
+      ) &&
       Array.isArray(candidate.tags) &&
+      candidate.tags.every((tag) => typeof tag === 'string') &&
       typeof candidate.pinned === 'boolean' &&
       typeof candidate.createdAt === 'string' &&
       typeof candidate.updatedAt === 'string'

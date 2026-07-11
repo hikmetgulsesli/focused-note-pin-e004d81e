@@ -35,6 +35,16 @@ type BridgeGlobal = typeof globalThis & {
   app?: FocusedNotePinRuntimeBridge;
 };
 
+/**
+ * Module-scoped timestamp for the *first* install of the bridge in this
+ * runtime. The bridge is reinstalled on every React state change because
+ * `App.tsx` runs the install inside a `useEffect` that depends on the live
+ * store value. We must preserve the original installation time across
+ * reinstalls so observability hooks can compute a meaningful "uptime" —
+ * resetting `installedAt` on every state update would defeat its purpose.
+ */
+let initialInstallationTime: string | null = null;
+
 const setAppBridge = (value: FocusedNotePinRuntimeBridge | undefined): void => {
   const target = globalThis as BridgeGlobal;
   target.app = value;
@@ -54,10 +64,17 @@ export interface InstallFocusedNotePinBridgeInput {
 /**
  * Installs the runtime bridge on `window.app` and `globalThis.app` so tests
  * and observability hooks can introspect the live state container.
+ *
+ * `installedAt` reflects the timestamp of the very first install in the
+ * current runtime. Reinstalls (which happen on every state change) reuse
+ * that timestamp instead of resetting it.
  */
 export const installFocusedNotePinBridge = (
   input: InstallFocusedNotePinBridgeInput,
 ): FocusedNotePinRuntimeBridge => {
+  if (initialInstallationTime === null) {
+    initialInstallationTime = new Date().toISOString();
+  }
   const bridge: FocusedNotePinRuntimeBridge = {
     appId: 'focused-note-pin',
     state: {
@@ -71,7 +88,7 @@ export const installFocusedNotePinBridge = (
     },
     counts: input.value.counts,
     actions: input.value.actions,
-    installedAt: new Date().toISOString(),
+    installedAt: initialInstallationTime,
   };
   setAppBridge(bridge);
   return bridge;
@@ -79,9 +96,12 @@ export const installFocusedNotePinBridge = (
 
 /**
  * Tears the bridge down. Used by the React effect cleanup so unmounted
- * trees do not leak stale references onto `window.app`.
+ * trees do not leak stale references onto `window.app`. Also resets the
+ * initial installation timestamp so the next install starts a fresh uptime
+ * window.
  */
 export const uninstallFocusedNotePinBridge = (): void => {
+  initialInstallationTime = null;
   setAppBridge(undefined);
 };
 

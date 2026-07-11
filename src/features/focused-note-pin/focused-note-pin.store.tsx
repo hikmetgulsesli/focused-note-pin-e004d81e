@@ -50,6 +50,7 @@ type Action =
       payload: { error: AppError; fallback: readonly NoteRecord[] };
     }
   | { type: 'BOOTSTRAP_ERROR'; payload: { error: AppError } }
+  | { type: 'PERSIST_ERROR'; payload: { error: AppError } }
   | { type: 'NAVIGATE'; payload: { surface: SurfaceId } }
   | { type: 'SET_ACTIVE_PANEL'; payload: { panel: PanelId } }
   | { type: 'SELECT_RECORD'; payload: { id: string | null } }
@@ -87,6 +88,15 @@ const reducer = (
         ...state,
         storageStatus: 'error',
         bootstrapped: true,
+        lastError: action.payload.error,
+      };
+    case 'PERSIST_ERROR':
+      // Persisting the current record list failed (for example a
+      // QuotaExceededError). The in-memory state is still authoritative, so
+      // we keep `storageStatus` as `ready` and only surface the error so the
+      // UI / bridge can show a warning.
+      return {
+        ...state,
         lastError: action.payload.error,
       };
     case 'NAVIGATE':
@@ -202,8 +212,23 @@ export const FocusedNotePinProvider = ({
     dispatch({ type: 'CLEAR_ERROR' });
     dispatch({ type: 'BOOTSTRAP_START' });
     try {
-      const result = load();
-      dispatch(resultToAction(result));
+      // Re-running `load()` alone on a corrupted envelope would just read
+      // the same corrupted bytes back and re-emit the `corrupted` status,
+      // pinning the app in a non-persistent state. Overwrite the corrupted
+      // storage with the current valid fallback (or an empty record list) so
+      // the subsequent load transitions cleanly to `ready`.
+      const writeResult = persist(state.records);
+      if (writeResult.ok) {
+        const result = load();
+        dispatch(resultToAction(result));
+      } else {
+        const error: AppError = writeResult.error ?? {
+          code: 'STORAGE_RECOVERY_FAILED',
+          message: 'Failed to write recovery records to storage.',
+          recoverable: true,
+        };
+        dispatch({ type: 'BOOTSTRAP_ERROR', payload: { error } });
+      }
     } catch (err) {
       const error: AppError = {
         code: 'STORAGE_RECOVERY_FAILED',
@@ -212,11 +237,18 @@ export const FocusedNotePinProvider = ({
       };
       dispatch({ type: 'BOOTSTRAP_ERROR', payload: { error } });
     }
-  }, [load]);
+  }, [load, persist, state.records]);
 
   useEffect(() => {
     if (state.storageStatus !== 'ready') return;
-    persist(state.records);
+    // Surface persistence failures (QuotaExceededError, private mode, etc.)
+    // instead of silently dropping them. The in-memory state stays
+    // authoritative; the store only records the error so the UI / bridge
+    // can warn the user.
+    const writeResult = persist(state.records);
+    if (!writeResult.ok && writeResult.error) {
+      dispatch({ type: 'PERSIST_ERROR', payload: { error: writeResult.error } });
+    }
   }, [state.records, state.storageStatus, persist]);
 
   const counts = useMemo(
