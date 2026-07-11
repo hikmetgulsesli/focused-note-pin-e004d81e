@@ -1,0 +1,2086 @@
+{
+  "generatedAt": "2026-07-11T14:51:03.401Z",
+  "screenCount": 3,
+  "screens": {
+    "42e14a36e9a9463d8c234e2efd9d8de5": {
+      "screenId": "42e14a36e9a9463d8c234e2efd9d8de5",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "nav",
+          "layout": "flex-col",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "flex-col",
+            "h-full",
+            "w-64",
+            "bg-surface-container-low",
+            "dark:bg-surface-container",
+            "border-r",
+            "border-outline-variant",
+            "dark:border-outline"
+          ],
+          "childCount": 3
+        },
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "flex-1",
+            "flex",
+            "flex-col",
+            "h-full",
+            "overflow-hidden",
+            "relative",
+            "bg-surface"
+          ],
+          "childCount": 73
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-row",
+          "classes": [
+            "md:hidden",
+            "fixed",
+            "bottom-0",
+            "w-full",
+            "bg-surface-container-lowest",
+            "border-t",
+            "border-outline-variant",
+            "flex",
+            "justify-around",
+            "items-center"
+          ],
+          "childCount": 1
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Create New",
+          "classes": [
+            "bg-primary",
+            "hover:bg-primary-container",
+            "text-on-primary",
+            "hover:text-on-primary-container",
+            "py-2",
+            "px-4",
+            "rounded-lg",
+            "font-body-sm",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2",
+            "transition-colors",
+            "w-full",
+            "mb-4"
+          ],
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Create",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "bg-primary",
+            "hover:bg-primary-container",
+            "text-on-primary",
+            "py-1.5",
+            "px-4",
+            "rounded",
+            "font-body-sm",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "classes": [
+            "p-1.5",
+            "text-on-surface-variant",
+            "hover:text-primary",
+            "rounded-full",
+            "hover:bg-surface-container-high",
+            "transition-colors"
+          ],
+          "icon": "notifications",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "p-1.5",
+            "text-on-surface-variant",
+            "hover:text-primary",
+            "rounded-full",
+            "hover:bg-surface-container-high",
+            "transition-colors",
+            "md:hidden"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "Filter Insights",
+          "classes": [
+            "flex",
+            "items-center",
+            "gap-2",
+            "px-3",
+            "py-1.5",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "bg-surface",
+            "hover:bg-surface-container-low",
+            "text-on-surface",
+            "font-body-sm",
+            "transition-colors"
+          ],
+          "icon": "filter_list",
+          "action": "search",
+          "expectedBehavior": "filter/search visible results from input/query"
+        },
+        {
+          "kind": "button",
+          "label": "Export Summary",
+          "classes": [
+            "flex",
+            "items-center",
+            "gap-2",
+            "px-3",
+            "py-1.5",
+            "bg-primary",
+            "text-on-primary",
+            "rounded",
+            "hover:bg-primary-container",
+            "font-body-sm",
+            "transition-colors"
+          ],
+          "icon": "download",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Create First Note",
+          "classes": [
+            "font-body-sm",
+            "text-primary",
+            "hover:text-primary-container",
+            "font-medium",
+            "border",
+            "border-primary-container",
+            "px-4",
+            "py-1.5",
+            "rounded",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Focused Note Pin Deep Work Workspace",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [
+        {
+          "kind": "input",
+          "type": "text",
+          "label": "Search notes...",
+          "placeholder": "Search notes...",
+          "name": "",
+          "classes": [
+            "w-full",
+            "pl-9",
+            "pr-4",
+            "py-1.5",
+            "bg-surface-container-low",
+            "border",
+            "border-outline-variant",
+            "rounded-lg",
+            "font-body-sm",
+            "text-on-surface",
+            "focus:border-primary",
+            "focus:ring-2",
+            "focus:ring-primary-fixed",
+            "outline-none",
+            "transition-all"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "href": "#",
+          "classes": [
+            "font-body-sm"
+          ],
+          "icon": "list_alt",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "href": "#",
+          "classes": [
+            "font-body-sm"
+          ],
+          "icon": "edit_note",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "href": "#",
+          "classes": [
+            "font-body-sm"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "href": "#",
+          "classes": [
+            "font-body-sm"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "href": "#",
+          "classes": [
+            "font-body-sm"
+          ],
+          "icon": "help_outline",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "href": "#",
+          "classes": [
+            "text-on-surface-variant",
+            "dark:text-secondary-fixed-dim",
+            "pb-1",
+            "font-body-md",
+            "hover:text-primary",
+            "dark:hover:text-primary-fixed",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "href": "#",
+          "classes": [
+            "text-on-surface-variant",
+            "dark:text-secondary-fixed-dim",
+            "pb-1",
+            "font-body-md",
+            "hover:text-primary",
+            "dark:hover:text-primary-fixed",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "href": "#",
+          "classes": [
+            "text-primary",
+            "dark:text-primary-fixed",
+            "font-bold",
+            "border-b-2",
+            "border-primary",
+            "dark:border-primary-fixed",
+            "pb-1",
+            "font-body-md",
+            "hover:text-primary",
+            "dark:hover:text-primary-fixed",
+            "transition-colors",
+            "opacity-80"
+          ],
+          "icon": null,
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "analytics",
+          "href": "#",
+          "classes": [],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "add",
+        "list_alt",
+        "edit_note",
+        "analytics",
+        "settings",
+        "help_outline",
+        "search",
+        "notifications",
+        "filter_list",
+        "download",
+        "arrow_upward",
+        "horizontal_rule",
+        "more_horiz",
+        "monitoring",
+        "lightbulb",
+        "edit_document",
+        "push_pin",
+        "label",
+        "delete"
+      ],
+      "images": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuAKjo62--1R5WNG5ymyU6gCaOWAi6NzUPz5p9o6pdvy7YDUSva1SnZxsYKKk2QG1PTDSuMhyU_l21F4xiKUagH_YCPhI1AUB4w2LDRazLI_fesr8Uq6IPh0qBm6cMZXsz_IwaEqWfEIOkq4yHJXS9",
+          "alt": "User profile"
+        }
+      ],
+      "cssVars": {},
+      "colorPalette": {
+        "secondary-fixed-dim": "#b9c7df",
+        "primary-fixed": "#dbe1ff",
+        "on-primary-container": "#eeefff",
+        "on-secondary-fixed-variant": "#3a485b",
+        "error-container": "#ffdad6",
+        "surface-bright": "#f7f9fb",
+        "outline": "#737686",
+        "on-tertiary-fixed-variant": "#7d2d00",
+        "surface-container": "#eceef0",
+        "surface-container-high": "#e6e8ea",
+        "surface-tint": "#0053db",
+        "on-error-container": "#93000a",
+        "secondary-container": "#d5e3fc",
+        "secondary-fixed": "#d5e3fc",
+        "surface-container-highest": "#e0e3e5",
+        "surface-variant": "#e0e3e5",
+        "tertiary": "#943700",
+        "on-tertiary-container": "#ffede6",
+        "inverse-on-surface": "#eff1f3",
+        "surface": "#f7f9fb",
+        "primary": "#004ac6",
+        "on-surface-variant": "#434655",
+        "on-primary-fixed-variant": "#003ea8",
+        "on-error": "#ffffff",
+        "primary-container": "#2563eb",
+        "outline-variant": "#c3c6d7",
+        "inverse-surface": "#2d3133",
+        "on-secondary-fixed": "#0d1c2e",
+        "on-surface": "#191c1e",
+        "on-primary-fixed": "#00174b",
+        "tertiary-container": "#bc4800",
+        "on-background": "#191c1e",
+        "on-primary": "#ffffff",
+        "on-secondary-container": "#57657a",
+        "error": "#ba1a1a",
+        "on-secondary": "#ffffff",
+        "surface-dim": "#d8dadc",
+        "on-tertiary-fixed": "#360f00",
+        "background": "#f7f9fb",
+        "on-tertiary": "#ffffff",
+        "inverse-primary": "#b4c5ff",
+        "surface-container-low": "#f2f4f6",
+        "tertiary-fixed-dim": "#ffb596",
+        "secondary": "#515f74",
+        "primary-fixed-dim": "#b4c5ff",
+        "tertiary-fixed": "#ffdbcd",
+        "surface-container-lowest": "#ffffff"
+      },
+      "fonts": [
+        "Inter",
+        "JetBrains Mono",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "gridCols": 2,
+        "flexDirection": "col",
+        "gap": "1"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "icon": "settings",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "icon": "help_outline",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": null,
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": null,
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": null,
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "analytics",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Create New",
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Create",
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "icon": "notifications",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Filter Insights",
+          "icon": "filter_list",
+          "action": "search",
+          "expectedBehavior": "filter/search visible results from input/query"
+        },
+        {
+          "kind": "button",
+          "label": "Export Summary",
+          "icon": "download",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Create First Note",
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Focused Note Pin Deep Work Workspace",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "input",
+          "label": "Search notes...",
+          "type": "text",
+          "placeholder": "Search notes...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "button",
+          "label": "Focused Note Pin Deep Work Workspace",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "Create New",
+          "icon": "add",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": "analytics",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "icon": "settings",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "icon": "help_outline",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": null,
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": null,
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": null,
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "analytics",
+          "icon": "analytics",
+          "route": "#",
+          "active": true
+        }
+      ],
+      "title": "Insights - Focused Note Pin"
+    },
+    "88d3b59f8eeb476885305ac1370d27a3": {
+      "screenId": "88d3b59f8eeb476885305ac1370d27a3",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "nav",
+          "layout": "flex-col",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "flex-col",
+            "h-screen",
+            "w-64",
+            "border-r",
+            "border-outline-variant",
+            "bg-surface-container-low",
+            "p-gutter",
+            "gap-component-gap-md"
+          ],
+          "childCount": 10
+        },
+        {
+          "tag": "header",
+          "layout": "block",
+          "classes": [
+            "bg-surface",
+            "border-b",
+            "border-outline-variant",
+            "sticky",
+            "top-0",
+            "z-10",
+            "w-full"
+          ],
+          "childCount": 5
+        },
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "flex-1",
+            "p-gutter",
+            "md:p-container-padding",
+            "max-w-[1440px]",
+            "mx-auto",
+            "w-full",
+            "flex",
+            "flex-col",
+            "gap-6",
+            "overflow-hidden"
+          ],
+          "childCount": 50
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Create New",
+          "classes": [
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2",
+            "w-full",
+            "py-2",
+            "bg-primary",
+            "text-on-primary",
+            "rounded-lg",
+            "font-medium",
+            "hover:bg-primary/90",
+            "transition-colors",
+            "mt-2"
+          ],
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "menu",
+          "classes": [
+            "text-on-surface-variant",
+            "p-1",
+            "rounded-md",
+            "hover:bg-surface-container-high"
+          ],
+          "icon": "menu",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Create",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "items-center",
+            "justify-center",
+            "px-4",
+            "py-1.5",
+            "bg-primary",
+            "text-on-primary",
+            "rounded-md",
+            "font-medium",
+            "text-body-md",
+            "hover:bg-primary/90",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "classes": [
+            "p-1.5",
+            "text-on-surface-variant",
+            "hover:bg-surface-container-high",
+            "rounded-full",
+            "transition-colors",
+            "relative"
+          ],
+          "icon": "notifications",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/notifications",
+          "expectedRoute": "/notifications",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "p-1.5",
+            "text-on-surface-variant",
+            "hover:bg-surface-container-high",
+            "rounded-full",
+            "transition-colors"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "Status",
+          "classes": [
+            "flex",
+            "items-center",
+            "gap-1",
+            "px-3",
+            "py-1.5",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "bg-surface",
+            "hover:bg-surface-container-low",
+            "transition-colors",
+            "font-body-sm",
+            "text-body-sm",
+            "text-on-surface"
+          ],
+          "icon": "filter_list",
+          "action": "search",
+          "expectedBehavior": "filter/search visible results from input/query"
+        },
+        {
+          "kind": "button",
+          "label": "Date",
+          "classes": [
+            "flex",
+            "items-center",
+            "gap-1",
+            "px-3",
+            "py-1.5",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "bg-surface",
+            "hover:bg-surface-container-low",
+            "transition-colors",
+            "font-body-sm",
+            "text-body-sm",
+            "text-on-surface"
+          ],
+          "icon": "calendar_today",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "List View",
+          "classes": [
+            "p-1.5",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "text-on-surface-variant",
+            "hover:bg-surface-container-low",
+            "transition-colors"
+          ],
+          "icon": "view_list",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Board View",
+          "classes": [
+            "p-1.5",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "text-on-surface-variant",
+            "hover:bg-surface-container-low",
+            "transition-colors",
+            "bg-surface-container-high"
+          ],
+          "icon": "dashboard",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/",
+          "expectedRoute": "/",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "Create Record",
+          "classes": [
+            "flex",
+            "items-center",
+            "gap-2",
+            "px-4",
+            "py-1.5",
+            "bg-primary",
+            "text-on-primary",
+            "rounded",
+            "font-medium",
+            "font-body-sm",
+            "text-body-sm",
+            "hover:bg-primary/90",
+            "transition-colors",
+            "ml-2",
+            "shadow-sm"
+          ],
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Retry Load",
+          "classes": [
+            "px-3",
+            "py-1",
+            "border",
+            "border-error",
+            "text-error",
+            "rounded",
+            "hover:bg-error-container",
+            "transition-colors",
+            "font-body-sm",
+            "text-body-sm"
+          ],
+          "icon": null,
+          "action": "retry",
+          "expectedBehavior": "retry the failed action and show loading/error feedback"
+        },
+        {
+          "kind": "button",
+          "label": "more_vert",
+          "classes": [
+            "text-on-surface-variant",
+            "hover:text-on-surface"
+          ],
+          "icon": "more_vert",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Edit Details",
+          "classes": [
+            "flex-1",
+            "px-4",
+            "py-2",
+            "bg-surface",
+            "border",
+            "border-outline-variant",
+            "text-on-surface",
+            "rounded",
+            "font-medium",
+            "text-body-md",
+            "hover:bg-surface-container-highest",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "edit",
+          "expectedBehavior": "open edit flow or update selected item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Open Full",
+          "classes": [
+            "flex-1",
+            "px-4",
+            "py-2",
+            "bg-primary",
+            "text-on-primary",
+            "rounded",
+            "font-medium",
+            "text-body-md",
+            "hover:bg-primary/90",
+            "transition-colors"
+          ],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "F",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Focused Note Pin Deep Work Workspace",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [
+        {
+          "kind": "input",
+          "type": "text",
+          "label": "Search Operations...",
+          "placeholder": "Search Operations...",
+          "name": "",
+          "classes": [
+            "w-full",
+            "pl-10",
+            "pr-4",
+            "py-1.5",
+            "bg-surface-container-low",
+            "border",
+            "border-outline-variant",
+            "rounded-md",
+            "font-body-md",
+            "text-body-md",
+            "focus:outline-none",
+            "focus:border-primary",
+            "focus:ring-2",
+            "focus:ring-primary/20",
+            "transition-all",
+            "text-on-surface",
+            "placeholder-on-surface-variant/70"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "text",
+          "label": "Search...",
+          "placeholder": "Search...",
+          "name": "",
+          "classes": [
+            "w-full",
+            "pl-9",
+            "pr-3",
+            "py-1.5",
+            "bg-surface",
+            "border",
+            "border-outline-variant",
+            "rounded-md",
+            "font-body-sm",
+            "text-body-sm",
+            "focus:outline-none",
+            "focus:border-primary"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "list_alt",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "edit_note",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "help_outline",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "add",
+        "list_alt",
+        "edit_note",
+        "analytics",
+        "settings",
+        "help_outline",
+        "menu",
+        "search",
+        "notifications",
+        "folder_open",
+        "edit_document",
+        "pending_actions",
+        "filter_list",
+        "calendar_today",
+        "view_list",
+        "dashboard",
+        "description",
+        "sync_problem",
+        "more_vert"
+      ],
+      "images": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCQBCKP9s65ByYvzcOFIwyLSSieawEEN7PHrRhu4_zTu5jmX88ctCbz168SZ_nKADp23lVa-13uBrnojgCA3PJ-jDh11cOyLqQ-ex6TE-_nI9ZA_75ExcHQaTuKtKUyEcx6GyCO9Cp-umlOtQXktQ",
+          "alt": "User profile"
+        }
+      ],
+      "cssVars": {},
+      "colorPalette": {
+        "secondary-fixed-dim": "#b9c7df",
+        "primary-fixed": "#dbe1ff",
+        "on-primary-container": "#eeefff",
+        "on-secondary-fixed-variant": "#3a485b",
+        "error-container": "#ffdad6",
+        "surface-bright": "#f7f9fb",
+        "outline": "#737686",
+        "on-tertiary-fixed-variant": "#7d2d00",
+        "surface-container": "#eceef0",
+        "surface-container-high": "#e6e8ea",
+        "surface-tint": "#0053db",
+        "on-error-container": "#93000a",
+        "secondary-container": "#d5e3fc",
+        "secondary-fixed": "#d5e3fc",
+        "surface-container-highest": "#e0e3e5",
+        "surface-variant": "#e0e3e5",
+        "tertiary": "#943700",
+        "on-tertiary-container": "#ffede6",
+        "inverse-on-surface": "#eff1f3",
+        "surface": "#f7f9fb",
+        "primary": "#004ac6",
+        "on-surface-variant": "#434655",
+        "on-primary-fixed-variant": "#003ea8",
+        "on-error": "#ffffff",
+        "primary-container": "#2563eb",
+        "outline-variant": "#c3c6d7",
+        "inverse-surface": "#2d3133",
+        "on-secondary-fixed": "#0d1c2e",
+        "on-surface": "#191c1e",
+        "on-primary-fixed": "#00174b",
+        "tertiary-container": "#bc4800",
+        "on-background": "#191c1e",
+        "on-primary": "#ffffff",
+        "on-secondary-container": "#57657a",
+        "error": "#ba1a1a",
+        "on-secondary": "#ffffff",
+        "surface-dim": "#d8dadc",
+        "on-tertiary-fixed": "#360f00",
+        "background": "#f7f9fb",
+        "on-tertiary": "#ffffff",
+        "inverse-primary": "#b4c5ff",
+        "surface-container-low": "#f2f4f6",
+        "tertiary-fixed-dim": "#ffb596",
+        "secondary": "#515f74",
+        "primary-fixed-dim": "#b4c5ff",
+        "tertiary-fixed": "#ffdbcd",
+        "surface-container-lowest": "#ffffff"
+      },
+      "fonts": [
+        "Material Symbols Outlined",
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "layoutHints": {
+        "gridCols": 1,
+        "flexDirection": "col",
+        "gap": "3"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "icon": "settings",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "icon": "help_outline",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Create New",
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "menu",
+          "icon": "menu",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Create",
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "icon": "notifications",
+          "action": "navigate",
+          "route": "/notifications",
+          "expectedBehavior": "navigate:/notifications"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Status",
+          "icon": "filter_list",
+          "action": "search",
+          "expectedBehavior": "filter/search visible results from input/query"
+        },
+        {
+          "kind": "button",
+          "label": "Date",
+          "icon": "calendar_today",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "List View",
+          "icon": "view_list",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Board View",
+          "icon": "dashboard",
+          "action": "navigate",
+          "route": "/",
+          "expectedBehavior": "navigate:/"
+        },
+        {
+          "kind": "button",
+          "label": "Create Record",
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Retry Load",
+          "icon": null,
+          "action": "retry",
+          "expectedBehavior": "retry the failed action and show loading/error feedback"
+        },
+        {
+          "kind": "button",
+          "label": "more_vert",
+          "icon": "more_vert",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Edit Details",
+          "icon": null,
+          "action": "edit",
+          "expectedBehavior": "open edit flow or update selected item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Open Full",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "F",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Focused Note Pin Deep Work Workspace",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "input",
+          "label": "Search Operations...",
+          "type": "text",
+          "placeholder": "Search Operations...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "Search...",
+          "type": "text",
+          "placeholder": "Search...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "button",
+          "label": "F",
+          "icon": null,
+          "active": true
+        },
+        {
+          "kind": "button",
+          "label": "Focused Note Pin Deep Work Workspace",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "Create New",
+          "icon": "add",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": "analytics",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "icon": "settings",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "icon": "help_outline",
+          "route": "#",
+          "active": false
+        }
+      ],
+      "title": "Record Operations - Focused Note Pin"
+    },
+    "ce0f0c4e0f9641918f62ee25d586e68d": {
+      "screenId": "ce0f0c4e0f9641918f62ee25d586e68d",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "aside",
+          "layout": "flex-col",
+          "classes": [
+            "bg-surface-container-low",
+            "border-r",
+            "border-outline-variant",
+            "flex",
+            "flex-col",
+            "h-full",
+            "p-gutter",
+            "gap-component-gap-md",
+            "docked",
+            "left-0"
+          ],
+          "childCount": 6
+        },
+        {
+          "tag": "main",
+          "layout": "flex-col",
+          "classes": [
+            "flex-1",
+            "flex",
+            "flex-col",
+            "min-w-0",
+            "h-full",
+            "overflow-hidden"
+          ],
+          "childCount": 22
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "Create New",
+          "classes": [
+            "w-full",
+            "bg-primary",
+            "text-on-primary",
+            "rounded-lg",
+            "py-2",
+            "px-4",
+            "font-body-sm",
+            "text-body-sm",
+            "font-medium",
+            "flex",
+            "items-center",
+            "justify-center",
+            "gap-2",
+            "hover:bg-primary-container",
+            "hover:text-on-primary-container",
+            "transition-colors"
+          ],
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "classes": [
+            "text-on-surface-variant",
+            "hover:text-primary",
+            "transition-colors"
+          ],
+          "icon": "notifications",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/notifications",
+          "expectedRoute": "/notifications",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "text-on-surface-variant",
+            "hover:text-primary",
+            "transition-colors"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#",
+          "expectedRoute": "#"
+        },
+        {
+          "kind": "button",
+          "label": "Create",
+          "classes": [
+            "bg-primary",
+            "text-on-primary",
+            "rounded",
+            "px-4",
+            "py-1.5",
+            "font-body-sm",
+            "text-body-sm",
+            "font-medium",
+            "hover:opacity-80",
+            "transition-opacity"
+          ],
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Cancel",
+          "classes": [
+            "px-4",
+            "py-2",
+            "border",
+            "border-outline-variant",
+            "text-on-surface",
+            "font-body-sm",
+            "text-body-sm",
+            "rounded",
+            "hover:bg-surface-container-high",
+            "transition-colors",
+            "focus:ring-2",
+            "focus:ring-primary"
+          ],
+          "icon": null,
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "button",
+          "label": "Record",
+          "classes": [
+            "px-4",
+            "py-2",
+            "bg-primary",
+            "text-on-primary",
+            "font-body-sm",
+            "text-body-sm",
+            "rounded",
+            "hover:bg-primary-container",
+            "transition-colors",
+            "focus:ring-2",
+            "focus:ring-offset-1",
+            "focus:ring-primary",
+            "flex",
+            "items-center",
+            "gap-2"
+          ],
+          "icon": "save",
+          "action": "form-submit",
+          "expectedBehavior": "validate inputs and submit/apply changes"
+        },
+        {
+          "kind": "button",
+          "label": "close",
+          "classes": [
+            "hover:text-error",
+            "ml-1"
+          ],
+          "icon": "close",
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        }
+      ],
+      "inputs": [
+        {
+          "kind": "input",
+          "type": "text",
+          "label": "Enter a descriptive title...",
+          "placeholder": "Enter a descriptive title...",
+          "name": "record-title",
+          "classes": [
+            "w-full",
+            "bg-surface",
+            "border",
+            "border-error",
+            "rounded-lg",
+            "px-4",
+            "py-3",
+            "font-headline-md",
+            "text-headline-md",
+            "text-on-surface",
+            "placeholder:text-outline-variant",
+            "focus:border-primary",
+            "focus:ring-1",
+            "focus:ring-primary",
+            "transition-all"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "textarea",
+          "label": "Start typing your notes here...",
+          "placeholder": "Start typing your notes here...",
+          "name": "record-content",
+          "classes": [
+            "w-full",
+            "flex-1",
+            "bg-surface",
+            "border",
+            "border-outline-variant",
+            "rounded-lg",
+            "px-4",
+            "py-3",
+            "font-body-md",
+            "text-body-md",
+            "text-on-surface",
+            "placeholder:text-outline-variant",
+            "focus:border-primary",
+            "focus:ring-1",
+            "focus:ring-primary",
+            "transition-all",
+            "resize-none"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "select",
+          "label": "record-priority",
+          "placeholder": "",
+          "name": "record-priority",
+          "classes": [
+            "w-full",
+            "appearance-none",
+            "bg-surface",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "lg",
+            "px-3",
+            "py-2",
+            "font-body-md",
+            "text-body-md",
+            "text-on-surface",
+            "focus:border-primary",
+            "focus:ring-1",
+            "focus:ring-primary",
+            "pr-8"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "checkbox",
+          "label": "checkbox",
+          "placeholder": "",
+          "name": "",
+          "classes": [
+            "sr-only",
+            "peer"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "text",
+          "label": "Add a tag...",
+          "placeholder": "Add a tag...",
+          "name": "",
+          "classes": [
+            "w-full",
+            "bg-surface",
+            "border",
+            "border-outline-variant",
+            "rounded",
+            "lg",
+            "px-3",
+            "py-2",
+            "font-body-sm",
+            "text-body-sm",
+            "text-on-surface",
+            "placeholder:text-outline-variant",
+            "focus:border-primary",
+            "focus:ring-1",
+            "focus:ring-primary",
+            "pl-8"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined",
+            "text-lg"
+          ],
+          "icon": "list_alt",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined",
+            "text-lg"
+          ],
+          "icon": "edit_note",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined",
+            "text-lg"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined",
+            "text-lg"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined",
+            "text-lg"
+          ],
+          "icon": "help_outline",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "href": "#",
+          "classes": [
+            "text-on-surface-variant",
+            "pb-1",
+            "hover:text-primary",
+            "transition-colors",
+            "font-body-md",
+            "text-body-md"
+          ],
+          "icon": null,
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "href": "#",
+          "classes": [
+            "text-primary",
+            "font-bold",
+            "border-b-2",
+            "border-primary",
+            "pb-1",
+            "hover:text-primary",
+            "transition-colors",
+            "font-body-md",
+            "text-body-md"
+          ],
+          "icon": null,
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "href": "#",
+          "classes": [
+            "text-on-surface-variant",
+            "pb-1",
+            "hover:text-primary",
+            "transition-colors",
+            "font-body-md",
+            "text-body-md"
+          ],
+          "icon": null,
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "edit_document",
+        "add",
+        "list_alt",
+        "edit_note",
+        "analytics",
+        "settings",
+        "help_outline",
+        "notifications",
+        "save",
+        "error",
+        "arrow_drop_down",
+        "close",
+        "tag"
+      ],
+      "images": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuC7e9pOQ7PxBq2wqg1mgoyXqVZZroJwLDKzS0Xilr1G3qHvTcIGJ20pB6_oFiOWBPA-vjYZ2f8ftQK3AaTv-FdqdW2JVT_c4a6YxSUcIV9VppuE5wONH_-m61OW4xdqkSzNwXVMiwwVJhodJFJsxp",
+          "alt": "User profile"
+        }
+      ],
+      "cssVars": {},
+      "colorPalette": {
+        "secondary-fixed-dim": "#b9c7df",
+        "primary-fixed": "#dbe1ff",
+        "on-primary-container": "#eeefff",
+        "on-secondary-fixed-variant": "#3a485b",
+        "error-container": "#ffdad6",
+        "surface-bright": "#f7f9fb",
+        "outline": "#737686",
+        "on-tertiary-fixed-variant": "#7d2d00",
+        "surface-container": "#eceef0",
+        "surface-container-high": "#e6e8ea",
+        "surface-tint": "#0053db",
+        "on-error-container": "#93000a",
+        "secondary-container": "#d5e3fc",
+        "secondary-fixed": "#d5e3fc",
+        "surface-container-highest": "#e0e3e5",
+        "surface-variant": "#e0e3e5",
+        "tertiary": "#943700",
+        "on-tertiary-container": "#ffede6",
+        "inverse-on-surface": "#eff1f3",
+        "surface": "#f7f9fb",
+        "primary": "#004ac6",
+        "on-surface-variant": "#434655",
+        "on-primary-fixed-variant": "#003ea8",
+        "on-error": "#ffffff",
+        "primary-container": "#2563eb",
+        "outline-variant": "#c3c6d7",
+        "inverse-surface": "#2d3133",
+        "on-secondary-fixed": "#0d1c2e",
+        "on-surface": "#191c1e",
+        "on-primary-fixed": "#00174b",
+        "tertiary-container": "#bc4800",
+        "on-background": "#191c1e",
+        "on-primary": "#ffffff",
+        "on-secondary-container": "#57657a",
+        "error": "#ba1a1a",
+        "on-secondary": "#ffffff",
+        "surface-dim": "#d8dadc",
+        "on-tertiary-fixed": "#360f00",
+        "background": "#f7f9fb",
+        "on-tertiary": "#ffffff",
+        "inverse-primary": "#b4c5ff",
+        "surface-container-low": "#f2f4f6",
+        "tertiary-fixed-dim": "#ffb596",
+        "secondary": "#515f74",
+        "primary-fixed-dim": "#b4c5ff",
+        "tertiary-fixed": "#ffdbcd",
+        "surface-container-lowest": "#ffffff"
+      },
+      "fonts": [
+        "Inter",
+        "JetBrains Mono",
+        "Material Symbols Outlined"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "2"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "settings",
+          "icon": "settings",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Help",
+          "icon": "help_outline",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": null,
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": null,
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": null,
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Create New",
+          "icon": "add",
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "icon": "notifications",
+          "action": "navigate",
+          "route": "/notifications",
+          "expectedBehavior": "navigate:/notifications"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "Create",
+          "icon": null,
+          "action": "create",
+          "expectedBehavior": "open create flow or add a new item/state"
+        },
+        {
+          "kind": "button",
+          "label": "Cancel",
+          "icon": null,
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "button",
+          "label": "Record",
+          "icon": "save",
+          "action": "form-submit",
+          "expectedBehavior": "validate inputs and submit/apply changes"
+        },
+        {
+          "kind": "button",
+          "label": "close",
+          "icon": "close",
+          "action": "dismiss",
+          "expectedBehavior": "close dialog/panel or return to previous state"
+        },
+        {
+          "kind": "input",
+          "label": "Enter a descriptive title...",
+          "type": "text",
+          "placeholder": "Enter a descriptive title...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "Start typing your notes here...",
+          "type": "textarea",
+          "placeholder": "Start typing your notes here...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "record-priority",
+          "type": "select",
+          "placeholder": "",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "checkbox",
+          "type": "checkbox",
+          "placeholder": "",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "Add a tag...",
+          "type": "text",
+          "placeholder": "Add a tag...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": "list_alt",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": "edit_note",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": "analytics",
+          "route": "#",
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "Operations",
+          "icon": null,
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Editor",
+          "icon": null,
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Insights",
+          "icon": null,
+          "route": "#",
+          "active": true
+        }
+      ],
+      "title": "Record Editor - Focused Note Pin"
+    }
+  }
+}

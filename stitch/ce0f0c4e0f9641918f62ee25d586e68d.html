@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Record Editor - Focused Note Pin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "secondary-fixed-dim": "#b9c7df",
+                "primary-fixed": "#dbe1ff",
+                "on-primary-container": "#eeefff",
+                "on-secondary-fixed-variant": "#3a485b",
+                "error-container": "#ffdad6",
+                "surface-bright": "#f7f9fb",
+                "outline": "#737686",
+                "on-tertiary-fixed-variant": "#7d2d00",
+                "surface-container": "#eceef0",
+                "surface-container-high": "#e6e8ea",
+                "surface-tint": "#0053db",
+                "on-error-container": "#93000a",
+                "secondary-container": "#d5e3fc",
+                "secondary-fixed": "#d5e3fc",
+                "surface-container-highest": "#e0e3e5",
+                "surface-variant": "#e0e3e5",
+                "tertiary": "#943700",
+                "on-tertiary-container": "#ffede6",
+                "inverse-on-surface": "#eff1f3",
+                "surface": "#f7f9fb",
+                "primary": "#004ac6",
+                "on-surface-variant": "#434655",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-error": "#ffffff",
+                "primary-container": "#2563eb",
+                "outline-variant": "#c3c6d7",
+                "inverse-surface": "#2d3133",
+                "on-secondary-fixed": "#0d1c2e",
+                "on-surface": "#191c1e",
+                "on-primary-fixed": "#00174b",
+                "tertiary-container": "#bc4800",
+                "on-background": "#191c1e",
+                "on-primary": "#ffffff",
+                "on-secondary-container": "#57657a",
+                "error": "#ba1a1a",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#d8dadc",
+                "on-tertiary-fixed": "#360f00",
+                "background": "#f7f9fb",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#b4c5ff",
+                "surface-container-low": "#f2f4f6",
+                "tertiary-fixed-dim": "#ffb596",
+                "secondary": "#515f74",
+                "primary-fixed-dim": "#b4c5ff",
+                "tertiary-fixed": "#ffdbcd",
+                "surface-container-lowest": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "container-padding": "24px",
+                "component-gap-md": "12px",
+                "component-gap-sm": "8px",
+                "gutter": "16px",
+                "unit": "4px"
+        },
+        "fontFamily": {
+                "display-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "data-mono": [
+                        "JetBrains Mono"
+                ],
+                "body-sm": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "display-lg-mobile": [
+                        "Inter"
+                ],
+                "label-caps": [
+                        "JetBrains Mono"
+                ]
+        },
+        "fontSize": {
+                "display-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "data-mono": [
+                        "13px",
+                        {
+                                "lineHeight": "18px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-sm": [
+                        "13px",
+                        {
+                                "lineHeight": "18px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen flex overflow-hidden antialiased">
+<aside class="bg-surface-container-low border-r border-outline-variant flex flex-col h-full p-gutter gap-component-gap-md docked left-0 h-full w-64 hidden md:flex shrink-0">
+<div class="flex items-center gap-component-gap-sm mb-container-padding">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="edit_document">edit_document</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold text-on-surface">Focused Note Pin</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Deep Work Workspace</div>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary rounded-lg py-2 px-4 font-body-sm text-body-sm font-medium flex items-center justify-center gap-2 hover:bg-primary-container hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        Create New
+    </button>
+<nav class="flex-1 mt-6 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-on-surface-variant pb-1 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="list_alt">list_alt</span>
+            Operations
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors bg-secondary-container text-on-secondary-container font-semibold rounded-lg font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="edit_note" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+            Editor
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors text-on-surface-variant pb-1 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="analytics">analytics</span>
+            Insights
+        </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+            Settings
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help_outline">help_outline</span>
+            Help
+        </a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-container-padding h-16 max-w-[1440px] mx-auto shrink-0 md:hidden">
+<div class="flex items-center gap-4 w-full">
+<div class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface">Focused Note Pin</div>
+<nav class="hidden sm:flex gap-6 ml-8 h-full items-end">
+<a class="text-on-surface-variant pb-1 hover:text-primary transition-colors font-body-md text-body-md" href="#">Operations</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors font-body-md text-body-md" href="#">Editor</a>
+<a class="text-on-surface-variant pb-1 hover:text-primary transition-colors font-body-md text-body-md" href="#">Insights</a>
+</nav>
+<div class="ml-auto flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="bg-primary text-on-primary rounded px-4 py-1.5 font-body-sm text-body-sm font-medium hover:opacity-80 transition-opacity">Create</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A clean, minimalist user profile avatar placeholder, light gray background with a subtle darker gray silhouette icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7e9pOQ7PxBq2wqg1mgoyXqVZZroJwLDKzS0Xilr1G3qHvTcIGJ20pB6_oFiOWBPA-vjYZ2f8ftQK3AaTv-FdqdW2JVT_c4a6YxSUcIV9VppuE5wONH_-m61OW4xdqkSzNwXVMiwwVJhodJFJsxpTfZrXNDm6FKOKTW-vne34yCndL7k3TCsqEw5uge8O-OH2ens4auhgxgVggRtBvf2eK7wOCsf4AdXrxl-uX3CnnNUSymr6pnpH_zDPugvGRL1Wzc1NPgbsjvDDR"/>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto bg-surface-container p-4 md:p-container-padding">
+<div class="max-w-6xl mx-auto flex flex-col gap-container-padding h-full">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-outline-variant shrink-0">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-1">Record Editor</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        Unsaved Changes
+                    </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-outline-variant text-on-surface font-body-sm text-body-sm rounded hover:bg-surface-container-high transition-colors focus:ring-2 focus:ring-primary">Cancel</button>
+<button class="px-4 py-2 bg-primary text-on-primary font-body-sm text-body-sm rounded hover:bg-primary-container transition-colors focus:ring-2 focus:ring-offset-1 focus:ring-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="save">save</span>
+                        Save Record
+                    </button>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-6 flex-1 min-h-0">
+<div class="flex-1 flex flex-col gap-6 bg-surface-container-lowest rounded-xl border border-outline-variant p-6 h-full shadow-sm">
+<div class="flex flex-col gap-2 shrink-0">
+<label class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-1" for="record-title">
+                            Title <span class="text-error">*</span>
+</label>
+<input class="w-full bg-surface border border-error rounded-lg px-4 py-3 font-headline-md text-headline-md text-on-surface placeholder:text-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="record-title" placeholder="Enter a descriptive title..." type="text" value=""/>
+<p class="font-body-sm text-body-sm text-error flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm" data-icon="error">error</span>
+                            Title is required to save this record.
+                        </p>
+</div>
+<div class="flex flex-col gap-2 flex-1 min-h-[300px]">
+<label class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-1" for="record-content">
+                            Content Body <span class="text-error">*</span>
+</label>
+<textarea class="w-full flex-1 bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none" id="record-content" placeholder="Start typing your notes here..."></textarea>
+</div>
+</div>
+<div class="w-full lg:w-80 flex flex-col gap-6 shrink-0">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 flex flex-col gap-5 shadow-sm">
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-2">Properties</h3>
+<div class="flex flex-col gap-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="record-priority">Priority Level</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded lg px-3 py-2 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary pr-8" id="record-priority">
+<option value="low">Low Priority</option>
+<option selected="" value="medium">Medium Priority</option>
+<option value="high">High Priority</option>
+<option value="critical">Critical</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<hr class="border-outline-variant border-t"/>
+<div class="flex flex-col gap-3">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Publication Status</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary border border-outline-variant peer-checked:border-primary"></div>
+</div>
+<span class="font-body-md text-body-md text-on-surface select-none">Active</span>
+</label>
+</div>
+<hr class="border-outline-variant border-t"/>
+<div class="flex flex-col gap-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Tags</label>
+<div class="flex flex-wrap gap-2 mb-2">
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant font-data-mono text-data-mono text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                                    Research
+                                    <button class="hover:text-error ml-1"><span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant font-data-mono text-data-mono text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                                    Draft
+                                    <button class="hover:text-error ml-1"><span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></button>
+</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded lg px-3 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant focus:border-primary focus:ring-1 focus:ring-primary pl-8" placeholder="Add a tag..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]" data-icon="tag">tag</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,29 @@
+[
+  {
+    "screenId": "ce0f0c4e0f9641918f62ee25d586e68d",
+    "name": "Record Editor - Focused Note Pin",
+    "type": "form",
+    "description": "Record Editor - Focused Note Pin screen",
+    "surfaceIds": [
+      "SURF_RECORD_EDITOR"
+    ]
+  },
+  {
+    "screenId": "88d3b59f8eeb476885305ac1370d27a3",
+    "name": "Record Operations - Focused Note Pin",
+    "type": "app-screen",
+    "description": "Record Operations - Focused Note Pin screen",
+    "surfaceIds": [
+      "SURF_RECORD_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "42e14a36e9a9463d8c234e2efd9d8de5",
+    "name": "Insights - Focused Note Pin",
+    "type": "app-screen",
+    "description": "Insights - Focused Note Pin screen",
+    "surfaceIds": [
+      "SURF_INSIGHTS"
+    ]
+  }
+]
